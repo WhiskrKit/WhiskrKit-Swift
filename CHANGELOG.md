@@ -9,6 +9,8 @@ request it opens. CI then creates the tag and the GitHub release.
 
 ## Unreleased
 
+## 0.3.1 - 2026-12-29
+
 ### Added
 - A privacy manifest (`PrivacyInfo.xcprivacy`) that declares the SDK's use of
   `UserDefaults` and the data it collects. Xcode includes it in your app's
