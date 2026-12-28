@@ -326,6 +326,30 @@ The iPad sheet panel is **non-modal**: it sizes to the survey, can be swiped dow
 dismiss, and taps outside the card pass through to your app, which stays interactive 
 behind it.
 
+## Privacy manifest
+
+WhiskrKit includes a [privacy manifest](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files)
+(`PrivacyInfo.xcprivacy`). Xcode adds it to your app's privacy report, so you don't 
+need to copy it into your own manifest. It declares:
+
+* **`UserDefaults`**, reason `CA92.1`: the SDK stores its own survey state and unsent responses.
+* **Device ID**, linked to the user: the `identifierForVendor`, stored with each response.
+* **Other User Content**, linked to the user: survey answers, including open text.
+* **Product Interaction**, not linked to the user: how often a survey is shown or dismissed.
+* **Other Data Types**, linked to the user: app version, OS version, device model, language, 
+  region, timezone, IP address and the attributes you set.
+* **Tracking**: none.
+
+What you still need to do:
+
+* Fill in the [App Privacy details](https://developer.apple.com/app-store/app-privacy-details/) 
+  in App Store Connect. The manifest doesn't do this for you, and your answers must include 
+  the data WhiskrKit collects.
+* Declare more specific data types if your survey questions ask for them, such as an 
+  email address or health information, or if your attributes contain them.
+* Declare your own app's data collection and API use in your app's own privacy manifest.
+* Tell your users about the data in your own privacy policy.
+
 ## Platform Compatibility
 
 * iOS 17+

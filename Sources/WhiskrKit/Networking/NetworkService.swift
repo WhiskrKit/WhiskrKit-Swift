@@ -248,7 +248,9 @@ class NetworkService {
         request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
         request.setValue(Locale.current.identifier, forHTTPHeaderField: "Accept-Language")
         
-        // Device identification (vendor-specific, resets on reinstall)
+        // Device identification: the same for all apps from one vendor on a device. It
+        // changes when all of that vendor's apps are deleted and one is reinstalled, and
+        // can change between Xcode or ad hoc builds.
         request.setValue(UIDevice.current.identifierForVendor?.uuidString ?? "unknown",
                          forHTTPHeaderField: "X-Device-ID")
         

@@ -23,7 +23,8 @@ let package = Package(
             name: "WhiskrKit",
             resources: [
                 .process("Assets.xcassets"),
-                .process("Localizable.xcstrings")
+                .process("Localizable.xcstrings"),
+                .process("PrivacyInfo.xcprivacy")
             ]
         ),
         .testTarget(

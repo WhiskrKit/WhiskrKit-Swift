@@ -8,6 +8,11 @@ Add a line under **Unreleased** in each pull request. When releasing, rename
 
 ## Unreleased
 
+### Added
+- A privacy manifest (`PrivacyInfo.xcprivacy`) that declares the SDK's use of
+  `UserDefaults` and the data it collects. Xcode includes it in your app's
+  privacy report.
+
 ## 0.3.0 - 2026-11-23
 
 ### Added
