@@ -3,8 +3,9 @@
 All notable changes to WhiskrKit for iOS are listed here. Versions follow
 [Semantic Versioning](https://semver.org); every release is a git tag.
 
-Add a line under **Unreleased** in each pull request. When releasing, rename
-**Unreleased** to the new version and date, and start a new empty section.
+Add a line under **Unreleased** in each pull request. To release, run
+`scripts/prepare-release.sh patch --pr` (or `minor`, `major`) and merge the pull
+request it opens. CI then creates the tag and the GitHub release.
 
 ## Unreleased
 
