@@ -58,6 +58,7 @@ struct FullScreenContainerView: View {
                             for: template.surveys
                         )
                         .environment(submissionAlert)
+                        .environment(\.surveySurface, .fullScreen)
                     /* Creating a custom ViewModifier for the background in a
                      NavigationStack causes unwanted scroll insets with the navigationTitle.
                      */

@@ -134,7 +134,7 @@ public struct WhiskrKitTheme: Sendable {
             /// `headline`, the same style as the question title.
             public var title: TextTheme?
             /// The toast's own description. `nil` uses the theme's `subheadline`.
-            /// Shown in the secondary shade of its color, like the other subtitles.
+            /// The color is drawn exactly as given, like the other subtitles.
             public var description: TextTheme?
 
             public init(
@@ -282,7 +282,7 @@ struct WhiskrKitSubtitleStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .font(WhiskrKitTheme.subtitle.font)
-            .foregroundStyle(WhiskrKitTheme.subtitle.color.secondary)
+            .foregroundStyle(WhiskrKitTheme.subtitle.color)
     }
 }
 
@@ -302,7 +302,7 @@ struct WhiskrKitSubheadlineStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .font(WhiskrKitTheme.subheadline.font)
-            .foregroundStyle(WhiskrKitTheme.subheadline.color.secondary)
+            .foregroundStyle(WhiskrKitTheme.subheadline.color)
     }
 }
 
@@ -327,7 +327,7 @@ struct WhiskrKitToastDescriptionStyle: ViewModifier {
         let style = WhiskrKitTheme.container?.toast?.description ?? WhiskrKitTheme.subheadline
         content
             .font(style.font)
-            .foregroundStyle(style.color.secondary)
+            .foregroundStyle(style.color)
     }
 }
 

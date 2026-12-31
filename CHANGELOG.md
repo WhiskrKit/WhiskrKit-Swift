@@ -9,6 +9,19 @@ request it opens. CI then creates the tag and the GitHub release.
 
 ## Unreleased
 
+### Fixed
+- Answer controls stay readable on a custom background that doesn't match the
+  device's light or dark mode, such as a dark survey in light mode. Score
+  buttons, thumbs and the text field now use the SDK's own light or dark look,
+  whichever suits the survey's background, instead of following the device. End
+  labels and the character counter are strengthened to 4.5:1 where the background
+  needs it. The controls are still not themeable, and surveys on the system's own
+  backgrounds look the same as before.
+- Subtitle, subheadline and toast description colors are drawn exactly as given.
+  They were shown at half opacity, which took most custom colors below 4.5:1
+  contrast. Themes with their own color there now show stronger subtitles; the
+  default style looks the same as before.
+
 ## 0.3.1 - 2026-12-29
 
 ### Added

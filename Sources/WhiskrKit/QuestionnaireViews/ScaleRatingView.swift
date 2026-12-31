@@ -47,10 +47,10 @@ struct ScaleRatingView: View {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(spacing: 8) {
                     switch template.resolvedDisplayStyle {
-                    case .numbers: buttonGrid
+                    case .numbers: buttonGrid.answerControlLook()
                     case .stars: stars
                     }
-                    endLabelRow
+                    endLabelRow.answerControlLook()
                 }
                 .onChange(of: selectedScore) { _, newValue in
                     withAnimation(.linear.speed(2.0)) {
@@ -175,7 +175,7 @@ struct ScaleRatingView: View {
                 }
             }
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .readableOnSurvey(.secondary)
             .accessibilityHidden(true)
         }
     }

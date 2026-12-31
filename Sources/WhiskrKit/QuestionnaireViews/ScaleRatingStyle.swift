@@ -19,7 +19,8 @@ import SwiftUI
 /// colors that fail contrast. Every swatch has a relative luminance between 0.18
 /// and 0.30: dark text on it stays above 4.5:1, and the fill stays above 3:1
 /// against both a white and a black background. The same colors are used in
-/// light and dark mode.
+/// light and dark mode. What does differ between them (outline, unselected fill and
+/// number, end labels) follows the survey's background; see ``AnswerControlLook``.
 enum ScaleRatingPalette {
     enum Swatch: Equatable, CaseIterable {
         case red, gold, green, neutral

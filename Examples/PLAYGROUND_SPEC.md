@@ -179,9 +179,7 @@ Theme values the playground does not expose stay as in `systemStyle`: all fonts,
 corner radii (primary 10, secondary 8, toast 8), toast shadow off, secondary button
 background transparent, and selection background `Color(.tertiarySystemBackground)`.
 
-iOS rendering detail: the SDK draws subtitle and subheadline with an extra
-"secondary" opacity on top of the chosen color, so `secondaryText` always looks a bit
-lighter than the picked value.
+The SDK draws `secondaryText` exactly as picked, without extra opacity.
 
 ### Building the theme
 

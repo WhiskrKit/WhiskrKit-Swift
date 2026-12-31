@@ -11,7 +11,7 @@ import SwiftUI
 // Compact version for inline feedback
 struct TextFeedbackView: View {
     @Environment(SubmissionAlert.self) private var submissionAlert: SubmissionAlert
-    @State private var feedbackText: String = ""
+    @State private var feedbackText: String
     @Binding var surveyResponse: SurveyResponse
     
     
@@ -32,12 +32,16 @@ struct TextFeedbackView: View {
     
     private let template: TextSurveyTemplate
     
+    /// - Parameter initialText: The text shown at first. For previews and snapshot
+    ///   tests; surveys always start empty.
     init(
         template: TextSurveyTemplate,
-        surveyResponse: Binding<SurveyResponse>
+        surveyResponse: Binding<SurveyResponse>,
+        initialText: String = ""
     ) {
         self.template = template
         self._surveyResponse = surveyResponse
+        self._feedbackText = State(initialValue: initialText)
     }
     
     var body: some View {
@@ -55,6 +59,7 @@ struct TextFeedbackView: View {
                         RoundedRectangle(cornerRadius: 8)
                             .stroke(.quaternary, lineWidth: 1)
                     )
+                    .answerControlLook()
                     .focused($isTextFieldFocused)
                     .lineLimit(3...6)
                     .accessibilityLabel(.accessibilityTextFieldLabel)
@@ -80,7 +85,8 @@ struct TextFeedbackView: View {
                         Spacer()
                         Text(verbatim: "\(feedbackText.count)/\(characterLimit)")
                             .font(.caption2)
-                            .foregroundColor(feedbackText.count > characterLimit * 9/10 ? .orange : .secondary)
+                            .readableOnSurvey(feedbackText.count > characterLimit * 9/10 ? .orange : .secondary)
+                            .answerControlLook()
                     }
                 }
             }
