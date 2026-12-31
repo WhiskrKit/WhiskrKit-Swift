@@ -9,6 +9,8 @@ request it opens. CI then creates the tag and the GitHub release.
 
 ## Unreleased
 
+## 0.3.2 - 2026-12-31
+
 ### Fixed
 - Answer controls stay readable on a custom background that doesn't match the
   device's light or dark mode, such as a dark survey in light mode. Score
