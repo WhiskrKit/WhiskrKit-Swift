@@ -58,6 +58,7 @@ struct FullScreenContainerView: View {
                             for: template.surveys
                         )
                         .environment(submissionAlert)
+                        .environment(\.surveySurface, .fullScreen)
                     /* Creating a custom ViewModifier for the background in a
                      NavigationStack causes unwanted scroll insets with the navigationTitle.
                      */
@@ -90,6 +91,8 @@ struct FullScreenContainerView: View {
             .navigationTitle(template.title.map { Text($0) } ?? Text(.surveyTitleFallback))
             .navigationSubtitleIfAvailable(template.subtitle)
             .navigationBarTitleDisplayMode(.inline)
+            .navigationTitleColors(title: WhiskrKitTheme.title.color, subtitle: WhiskrKitTheme.subtitle.color)
+            .surveyNavigationBarLook(on: .fullScreen)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     closeButton

@@ -56,6 +56,7 @@ struct SheetContainerView: View {
                 surveyResponse: $surveyResponse
             )
             .environment(submissionAlert)
+            .environment(\.surveySurface, .sheet)
             if template.followUpQuestion != nil, !surveyResponse.results.isEmpty {
                 followUpView
             }
@@ -108,6 +109,7 @@ struct SheetContainerView: View {
             surveyResponse: $surveyResponse
         )
 		.environment(submissionAlert)
+		.environment(\.surveySurface, .sheet)
     }
 
     @ViewBuilder

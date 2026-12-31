@@ -11,12 +11,6 @@ import SwiftUI
 /// The "Powered by WhiskrKit" badge, shown below the submit button when the server
 /// asks for it (`branding.visible`). Purely decorative: not tappable, no link.
 struct PoweredByBadge: View {
-    /// What the survey sits on, used to keep the text readable.
-    enum Surface {
-        case toast
-        case sheet
-    }
-
     @Environment(\.WhiskrKitTheme) private var theme
     @Environment(\.self) private var environment
     @Environment(\.isOnPanelSurface) private var isOnPanelSurface
@@ -25,30 +19,22 @@ struct PoweredByBadge: View {
     /// sits about 16pt below the submit button and reads as separate from it.
     @ScaledMetric(relativeTo: .caption) private var topPadding: CGFloat = 8
 
-    let surface: Surface
+    /// What the survey sits on, used to keep the text readable.
+    let surface: SurveySurface
 
     private var background: Color {
-        switch surface {
-        case .toast: theme.container?.toast?.backgroundColor ?? Color(.secondarySystemBackground)
-        // The floating panel draws glass or material, never the theme's sheet color.
-        case .sheet: (isOnPanelSurface ? nil : theme.container?.sheet?.backgroundColor) ?? Color(.systemBackground)
-        }
+        surface.themeBackground(in: theme, isOnPanelSurface: isOnPanelSurface)
+            ?? (surface == .toast ? Color(.secondarySystemBackground) : Color(.systemBackground))
     }
 
     private var textColor: Color {
-        // Dynamic system colors resolve against the current trait collection, which
-        // can lag behind the SwiftUI environment (a stale light trait while the
-        // survey is dark picks the wrong shade). Pin it to the environment's scheme.
-        let traits = UITraitCollection(userInterfaceStyle: environment.colorScheme == .dark ? .dark : .light)
-        var result = BrandingContrast.RGBA.black
-        traits.performAsCurrent {
-            result = BrandingContrast.textColor(
+        environment.withPinnedTraits {
+            Color(BrandingContrast.textColor(
                 preferred: theme.subheadline.color.rgba(in: environment),
                 background: background.rgba(in: environment),
                 canvas: Color(.systemBackground).rgba(in: environment)
-            )
+            ))
         }
-        return Color(result)
     }
 
     private let label = LocalizedStringResource.poweredByLabel("WhiskrKit")
@@ -71,24 +57,6 @@ struct PoweredByBadge: View {
         .padding(.top, topPadding)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
-    }
-}
-
-private extension Color {
-    func rgba(in environment: EnvironmentValues) -> BrandingContrast.RGBA {
-        let resolved = resolve(in: environment)
-        return BrandingContrast.RGBA(
-            red: Double(resolved.red),
-            green: Double(resolved.green),
-            blue: Double(resolved.blue),
-            alpha: Double(resolved.opacity)
-        )
-    }
-}
-
-private extension Color {
-    init(_ rgba: BrandingContrast.RGBA) {
-        self.init(.sRGB, red: rgba.red, green: rgba.green, blue: rgba.blue, opacity: rgba.alpha)
     }
 }
 

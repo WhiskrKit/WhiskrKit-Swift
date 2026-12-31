@@ -47,13 +47,25 @@ enum ThumbsRating: String, CaseIterable, Codable {
 }
 
 struct ThumbsRatingView: View {
-    @State private var selectedRating: ThumbsRating = .none
+    @State private var selectedRating: ThumbsRating
     @Environment(SubmissionAlert.self) private var submissionAlert: SubmissionAlert
     
     let template: ThumbsSurveyTemplate
     
     @Binding var surveyResponse: SurveyResponse
-    
+
+    /// - Parameter initialRating: The thumb shown as selected at first. For previews and
+    ///   snapshot tests; surveys always start without a selection.
+    init(
+        template: ThumbsSurveyTemplate,
+        surveyResponse: Binding<SurveyResponse>,
+        initialRating: ThumbsRating = .none
+    ) {
+        self.template = template
+        self._surveyResponse = surveyResponse
+        self._selectedRating = State(initialValue: initialRating)
+    }
+
     var body: some View {
         RatingContainerView(
             title: template.title,
@@ -105,6 +117,7 @@ struct ThumbsRatingView: View {
                         }
                     }
                 }
+                .answerControlLook()
                 if submissionAlert.showAlert[template.id] == true {
                     formRequiredMessage
                 }

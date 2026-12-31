@@ -57,6 +57,7 @@ struct ToastView: View {
                     surveyResponse: $surveyResponse
                 )
                 .environment(submissionAlert)
+                .environment(\.surveySurface, .toast)
                 submitButton
                 if template.branding.isVisible {
                     PoweredByBadge(surface: .toast)

@@ -754,4 +754,144 @@ struct SnapshotTests {
     func sheet_branding_themed() {
         snap(SheetContainerView(template: brandedSheet(true)), height: 520, dark: true, background: Self.navy, theme: lowContrastTheme)
     }
+
+    // MARK: - Controls on a custom background
+
+    /// A theme whose background doesn't match the device's light or dark mode.
+    @MainActor
+    private struct SurveyColors {
+        let background: UIColor
+        let text: Color
+        let secondaryText: Color
+
+        static let dark = SurveyColors(
+            background: SnapshotTests.navy,
+            text: Color(red: 0.95, green: 0.95, blue: 0.97),
+            secondaryText: Color(red: 0.65, green: 0.65, blue: 0.75)
+        )
+        static let light = SurveyColors(
+            background: UIColor(red: 1, green: 0.973, blue: 0.906, alpha: 1),
+            text: Color(red: 0.106, green: 0.106, blue: 0.184),
+            secondaryText: Color(red: 0.353, green: 0.353, blue: 0.447)
+        )
+        /// `.secondary` is too faint here in both the light and the dark look.
+        static let midTone = SurveyColors(
+            background: UIColor(red: 0.435, green: 0.498, blue: 0.561, alpha: 1),
+            text: .black,
+            secondaryText: .black
+        )
+
+        var theme: WhiskrKitTheme {
+            var theme = WhiskrKitTheme.systemStyle
+            let background = Color(background)
+            theme.container = .init(
+                sheet: .init(backgroundColor: background),
+                fullScreen: .init(backgroundColor: background),
+                toast: .init(cornerRadius: 8, backgroundColor: background, withShadow: false)
+            )
+            theme.title.color = text
+            theme.headline.color = text
+            theme.body.color = text
+            theme.subtitle.color = secondaryText
+            theme.subheadline.color = secondaryText
+            theme.button.primary = .variant(.init(
+                backgroundColor: text, textColor: background, font: .body.weight(.medium), cornerRadius: 10
+            ))
+            return theme
+        }
+    }
+
+    /// Every control the background affects, with an answer: a selected score, a
+    /// selected and an unselected thumb, and typed text with the character counter.
+    private var answeredControls: some View {
+        VStack(spacing: 0) {
+            npsView(score: 8)
+            ThumbsRatingView(
+                template: ThumbsSurveyTemplate(
+                    id: "q2", title: "Did you enjoy the ride?", subtitle: nil, isRequired: false, A11yLabel: nil, A11yHint: nil
+                ),
+                surveyResponse: .constant(.init(results: [:])),
+                initialRating: .thumbsUp
+            )
+            TextFeedbackView(
+                template: TextSurveyTemplate(
+                    id: "q3", title: "Give feedback", description: nil, maxLength: 32, isRequired: false, A11yLabel: nil, a11yHint: nil
+                ),
+                surveyResponse: .constant(.init(results: [:])),
+                initialText: "Checkout was quick and easy."
+            )
+        }
+        .environment(\.surveySurface, .sheet)
+    }
+
+    private func snapControls(_ colors: SurveyColors, dark: Bool, testName: String = #function) {
+        snap(answeredControls, height: 660, dark: dark, background: colors.background, theme: colors.theme, testName: testName)
+    }
+
+    @Test("Controls — dark background in light mode")
+    func controls_darkBackground_lightMode() {
+        snapControls(.dark, dark: false)
+    }
+
+    @Test("Controls — light background in dark mode")
+    func controls_lightBackground_darkMode() {
+        snapControls(.light, dark: true)
+    }
+
+    @Test("Controls — mid-tone background")
+    func controls_midToneBackground() {
+        snapControls(.midTone, dark: false)
+    }
+
+    @Test("Controls — no theme")
+    func controls_noTheme() {
+        snap(answeredControls, height: 660)
+    }
+
+    @Test("Controls — no theme, dark")
+    func controls_noTheme_dark() {
+        snap(answeredControls, height: 660, dark: true)
+    }
+
+    /// The containers must tell the controls what they sit on.
+    @Test("Toast — dark background in light mode")
+    func toast_darkBackground_lightMode() {
+        snap(toastView(brandedToast(false)), height: 420, background: .systemGroupedBackground, theme: SurveyColors.dark.theme)
+    }
+
+    @Test("Sheet — light background in dark mode")
+    func sheet_lightBackground_darkMode() {
+        snap(
+            SheetContainerView(template: brandedSheet(false)),
+            height: 520, dark: true, background: SurveyColors.light.background, theme: SurveyColors.light.theme
+        )
+    }
+
+    private var headerForm: FullScreenFormTemplate {
+        FullScreenFormTemplate(
+            id: "f1", title: "Ticket purchase", subtitle: "How did buying your ticket go?", description: nil,
+            surveys: [
+                SurveyPresentation(surveyBase: .scaleRating(
+                    base: metricTemplate(.nps, range: .init(min: 0, max: 10), title: "How likely are you to recommend us?")
+                )),
+                SurveyPresentation(surveyBase: .textualSurvey(
+                    base: TextSurveyTemplate(
+                        id: "q2", title: "What went well?", description: nil, isRequired: false, A11yLabel: nil, a11yHint: nil
+                    )
+                )),
+            ]
+        )
+    }
+
+    @Test("Full screen form — dark background in light mode")
+    func fullScreen_darkBackground_lightMode() {
+        snap(FullScreenContainerView(template: headerForm), height: 844, theme: SurveyColors.dark.theme)
+    }
+
+    /// Snapshots don't draw the bar's glass, so the close button is white here. In an app
+    /// it is dark on a light form.
+    @Test("Full screen form — light background in dark mode")
+    func fullScreen_lightBackground_darkMode() {
+        snap(FullScreenContainerView(template: headerForm), height: 844, dark: true, theme: SurveyColors.light.theme)
+    }
 }
