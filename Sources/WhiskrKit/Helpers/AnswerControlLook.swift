@@ -80,6 +80,20 @@ extension EnvironmentValues {
         set { self[SurveySurfaceKey.self] = newValue }
     }
 
+    /// The look that suits `surface` in the current theme. `nil` is outside a container.
+    fileprivate func answerControlLook(on surface: SurveySurface?) -> AnswerControlLook {
+        withPinnedTraits {
+            AnswerControlLook(
+                background: surface?
+                    .themeBackground(in: WhiskrKitTheme, isOnPanelSurface: isOnPanelSurface)?
+                    .rgba(in: self),
+                systemBackgrounds: [Color(.systemBackground), Color(.secondarySystemBackground)]
+                    .map { $0.rgba(in: self) },
+                current: colorScheme
+            )
+        }
+    }
+
     /// ``AnswerControlLook/backdrop`` of the surrounding controls.
     fileprivate var answerControlBackdrop: BrandingContrast.RGBA? {
         get { self[AnswerControlBackdropKey.self] }
@@ -92,24 +106,21 @@ extension EnvironmentValues {
 private struct AnswerControlLookModifier: ViewModifier {
     @Environment(\.self) private var environment
 
-    private var look: AnswerControlLook {
-        environment.withPinnedTraits {
-            AnswerControlLook(
-                background: environment.surveySurface?
-                    .themeBackground(in: environment.WhiskrKitTheme, isOnPanelSurface: environment.isOnPanelSurface)?
-                    .rgba(in: environment),
-                systemBackgrounds: [Color(.systemBackground), Color(.secondarySystemBackground)]
-                    .map { $0.rgba(in: environment) },
-                current: environment.colorScheme
-            )
-        }
-    }
-
     func body(content: Content) -> some View {
-        let look = look
+        let look = environment.answerControlLook(on: environment.surveySurface)
         content
             .environment(\.colorScheme, look.colorScheme)
             .environment(\.answerControlBackdrop, look.backdrop)
+    }
+}
+
+private struct SurveyNavigationBarLookModifier: ViewModifier {
+    @Environment(\.self) private var environment
+    let surface: SurveySurface
+
+    func body(content: Content) -> some View {
+        let look = environment.answerControlLook(on: surface)
+        content.toolbarColorScheme(look.backdrop == nil ? nil : look.colorScheme, for: .navigationBar)
     }
 }
 
@@ -135,6 +146,12 @@ extension View {
     /// colors in that look, which the theme's own colors must not.
     func answerControlLook() -> some View {
         modifier(AnswerControlLookModifier())
+    }
+
+    /// Draws the navigation bar in the light or dark look that suits the survey's
+    /// background. On the system's own backgrounds the bar follows the device.
+    func surveyNavigationBarLook(on surface: SurveySurface) -> some View {
+        modifier(SurveyNavigationBarLookModifier(surface: surface))
     }
 
     /// Text drawn in `color` directly on the survey's background, inside

@@ -21,6 +21,9 @@ request it opens. CI then creates the tag and the GitHub release.
   They were shown at half opacity, which took most custom colors below 4.5:1
   contrast. Themes with their own color there now show stronger subtitles; the
   default style looks the same as before.
+- The title and subtitle at the top of a full-screen form use the theme's `title`
+  and `subtitle` colors, and the bar's look suits the form's background. They could
+  be nearly invisible, such as black text on a dark form in light mode.
 
 ## 0.3.1 - 2026-12-29
 

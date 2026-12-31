@@ -867,25 +867,31 @@ struct SnapshotTests {
         )
     }
 
+    private var headerForm: FullScreenFormTemplate {
+        FullScreenFormTemplate(
+            id: "f1", title: "Ticket purchase", subtitle: "How did buying your ticket go?", description: nil,
+            surveys: [
+                SurveyPresentation(surveyBase: .scaleRating(
+                    base: metricTemplate(.nps, range: .init(min: 0, max: 10), title: "How likely are you to recommend us?")
+                )),
+                SurveyPresentation(surveyBase: .textualSurvey(
+                    base: TextSurveyTemplate(
+                        id: "q2", title: "What went well?", description: nil, isRequired: false, A11yLabel: nil, a11yHint: nil
+                    )
+                )),
+            ]
+        )
+    }
+
     @Test("Full screen form — dark background in light mode")
     func fullScreen_darkBackground_lightMode() {
-        snap(
-            FullScreenContainerView(
-                template: FullScreenFormTemplate(
-                    id: "f1", title: "Ticket purchase", subtitle: nil, description: nil,
-                    surveys: [
-                        SurveyPresentation(surveyBase: .scaleRating(
-                            base: metricTemplate(.nps, range: .init(min: 0, max: 10), title: "How likely are you to recommend us?")
-                        )),
-                        SurveyPresentation(surveyBase: .textualSurvey(
-                            base: TextSurveyTemplate(
-                                id: "q2", title: "What went well?", description: nil, isRequired: false, A11yLabel: nil, a11yHint: nil
-                            )
-                        )),
-                    ]
-                )
-            ),
-            height: 844, theme: SurveyColors.dark.theme
-        )
+        snap(FullScreenContainerView(template: headerForm), height: 844, theme: SurveyColors.dark.theme)
+    }
+
+    /// Snapshots don't draw the bar's glass, so the close button is white here. In an app
+    /// it is dark on a light form.
+    @Test("Full screen form — light background in dark mode")
+    func fullScreen_lightBackground_darkMode() {
+        snap(FullScreenContainerView(template: headerForm), height: 844, dark: true, theme: SurveyColors.light.theme)
     }
 }

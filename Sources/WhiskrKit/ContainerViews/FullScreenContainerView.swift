@@ -91,6 +91,8 @@ struct FullScreenContainerView: View {
             .navigationTitle(template.title.map { Text($0) } ?? Text(.surveyTitleFallback))
             .navigationSubtitleIfAvailable(template.subtitle)
             .navigationBarTitleDisplayMode(.inline)
+            .navigationTitleColors(title: WhiskrKitTheme.title.color, subtitle: WhiskrKitTheme.subtitle.color)
+            .surveyNavigationBarLook(on: .fullScreen)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     closeButton
